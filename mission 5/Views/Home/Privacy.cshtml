@@ -1,0 +1,39 @@
+﻿@{
+    ViewData["Title"] = "Services";
+}
+<h1>@ViewData["Title"]</h1>
+
+<p>Details on how much for Rachel Pinkney to tutor you in snowboarding.</p>
+
+<h2>Fill out calculator here</h2>
+<form id="calcForm">
+    <label for="hours">Hours Needed:</label>
+    <input type="number" min="0" step="0.5" id="hours" name="hours" required>
+    <br/>
+    <label for="rate">Rachel's Hourly Rate</label>
+    <input type="text" id="rate" value="200" readonly>
+    <br/>
+    <button type="submit">Calculate Price</button>
+    <br/>
+    <label>Total Cost: </label>
+    <input type="text" id="cost" readonly placeholder="$0.00">
+    <button type="button" id="btnClear">Clear Form</button>
+</form>
+
+@section Scripts {
+    <script>
+        document.getElementById('calcForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            let hours = parseFloat(document.getElementById('hours').value);
+            let rate = parseFloat(document.getElementById('rate').value);
+            let total = hours * rate;
+            document.getElementById('cost').value = "$" + total;
+        });
+
+        // clear button
+        document.getElementById('btnClear').addEventListener('click', function() {
+            document.getElementById('calcForm').reset();
+            document.getElementById('cost').value = "";
+        });
+    </script>
+}
